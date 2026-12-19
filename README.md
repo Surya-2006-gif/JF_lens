@@ -4,7 +4,7 @@ An extension of the J++ lens (<https://github.com/safety-research/jpp_lens>) for
 
 J++ keeps several expert Jacobians, each averaged over a cluster of source activations, and learns weights to combine them. This repository keeps that merge step unchanged and changes how the clusters are formed: source activations are linked in a kNN graph, edges are weighted by a metric on the model's output distribution (Fisher pullback, tangent-Euclidean, or Bhattacharyya), geodesic distances are computed on the graph, and the nodes are cut into eight experts by spectral clustering.
 
-Write-up: [`paper/jf_lens.pdf`](paper/jf_lens.pdf).
+LessWrong write-up: [`JF Lens`](https://www.lesswrong.com/posts/9MexcctBhkBcjHzBw/jf-lens-4).
 
 ## What is built on prior work and what is new
 
