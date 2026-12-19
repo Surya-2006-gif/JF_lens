@@ -128,6 +128,9 @@ def run(model, args, out_dir):
     for protocol in protocols:
         U = units(protocol)
         pnames = names if protocol == "split" else loto_names(names, args.loto_rand_draws)
+        if protocol == "loto" and args.loto_prefixes:       # leave-one-task-out only for these partitions (saves GPU time)
+            lp = tuple(x for x in args.loto_prefixes.split(",") if x)
+            pnames = [n for n in pnames if n.startswith(lp)]
         pdir = out_dir / protocol
         # reference lenses
         ref_ej = None
@@ -205,6 +208,7 @@ def main():
     ap.add_argument("--steps", type=int, default=200)
     ap.add_argument("--loto-max-fit", type=int, default=120)
     ap.add_argument("--loto-rand-draws", type=int, default=5, help="random draws per metric included in the LOTO protocol")
+    ap.add_argument("--loto-prefixes", default="", help="run the LOTO protocol only for partitions whose name starts with one of these (comma list)")
     ap.add_argument("--n-prompts", type=int, default=100)
     ap.add_argument("--cleanup-random", action="store_true", help="delete random-partition experts after scoring (saves disk)")
     ap.add_argument("--name-prefixes", default="", help="score only partitions whose name starts with one of these (comma list)")
